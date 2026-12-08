@@ -1,0 +1,7 @@
+# Zips of the extension, packed for sharing or a store upload
+*.zip
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store
