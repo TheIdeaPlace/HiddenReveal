@@ -1,4 +1,4 @@
-// RevealHidden content script.
+// HiddenReveal content script.
 // Defines window.ahx with toggleMarkers() and togglePanel(). Safe to inject more than once.
 
 (() => {
@@ -389,7 +389,7 @@
     const h = document.createElement("h2");
     h.id = "ahx-title";
     h.tabIndex = -1;
-    h.textContent = "RevealHidden settings";
+    h.textContent = "HiddenReveal settings";
     pane.append(h);
 
     // What to show
