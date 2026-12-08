@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RevealHidden sample page</title>
+<style>
+  body { font: 17px/1.5 system-ui, sans-serif; max-width: 52em; margin: 2em auto; padding: 0 1em; color: #111; }
+  h2 { margin-top: 2em; border-top: 1px solid #999; padding-top: 1em; }
+  .example { border: 2px dashed #666; padding: .75em 1em; margin: .5em 0 1em; background: #fafafa; }
+  .example::before { content: "Example"; display: block; font-size: .8em; font-weight: 600; color: #555; margin-bottom: .25em; }
+  .expect { font-style: italic; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+             clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .offscreen { position: absolute; left: -10000px; }
+  .step { opacity: .55; border: 1px solid #999; padding: .5em; }
+  .price { font-size: 1.4em; font-weight: 700; }
+  button { font: inherit; }
+</style>
+</head>
+<body>
+<main>
+<h1>RevealHidden sample page</h1>
+<p>Each section below shows one kind of content that the extension can reveal. Every example is built the way real websites do it. To try a section, check its box in the settings pane, then choose Show markers. The marker for each example appears right after it on the page.</p>
+<p>Shortcuts: Alt+Shift+S opens or closes the settings pane, and Alt+Shift+H shows or removes markers using the saved settings. You can also use these buttons:</p>
+<p><button type="button" id="open-settings">Open or close settings</button> <button type="button" id="toggle-markers">Show or remove markers</button></p>
+
+<h2>Text hidden with aria-hidden</h2>
+<p>aria-hidden="true" removes an element and everything inside it from the accessibility tree. It's correct for decorative content and duplicates, but some sites put it on real information.</p>
+<div class="example">
+  <p>Monthly plan: <span class="price" aria-hidden="true">$19.99</span></p>
+  <p>Next <span aria-hidden="true">→</span></p>
+</div>
+<p class="expect">Expected with the visible on screen option checked: markers for $19.99 and the arrow. The price is the problem case. The arrow is decorative and hiding it is fine.</p>
+<div class="example">
+  <p>A closed menu: <button type="button" aria-expanded="false">Products</button></p>
+  <div aria-hidden="true" style="display:none">Laptops, Tablets, Phones, Accessories</div>
+</div>
+<p class="expect">Expected: nothing while the visible on screen option is checked, because the menu isn't displayed for anyone. Uncheck that option and a "hidden, not displayed" marker lists the menu items.</p>
+
+<h2>Text inside inert elements</h2>
+<p>The inert attribute makes content unreachable by screen readers, the keyboard and the mouse, but it stays on screen. Sites use it behind dialogs, for inactive carousel slides and for later steps of a form.</p>
+<div class="example">
+  <p>Step 1 of 2: Choose a plan.</p>
+  <div class="step" inert>
+    <p>Step 2 of 2: Payment. Your card will be charged $19.99 today and every month until you cancel.</p>
+    <p><label>Card number <input type="text"></label></p>
+  </div>
+</div>
+<p class="expect">Expected: an "inert" marker with the step 2 text. A sighted user can read the billing terms in advance, but a screen reader user can't reach them.</p>
+
+<h2>Screen reader only text</h2>
+<p>This is the reverse of aria-hidden: text that screen readers read but that isn't visible, because it's clipped to one pixel or moved off screen. It's often good practice, but sighted users never see it, so it's worth checking it says the same thing as the visible page.</p>
+<div class="example">
+  <p>Our new pricing is live. <a href="#pricing">Read more<span class="sr-only"> about the new pricing</span></a></p>
+  <p><a class="offscreen" href="#main">Skip to main content</a>The skip link for this example is positioned off screen.</p>
+</div>
+<p class="expect">Expected: two "screen reader only" markers, one with "about the new pricing" and one with "Skip to main content". These markers are light blue because the content isn't visible.</p>
+
+<h2>aria-label</h2>
+<p>aria-label replaces an element's visible text for screen readers. It names icon buttons, but when it's on an element with visible text, screen reader users hear something different from what's shown.</p>
+<div class="example">
+  <p><button type="button" aria-label="Close">X</button> An icon button.</p>
+  <p><a href="#plans" aria-label="Compare all plans">Learn more</a> A link whose label doesn't match its visible text.</p>
+  <p><button type="button" aria-label="Save">Save</button> A button whose label matches its text.</p>
+</div>
+<p class="expect">Expected: markers for "Close" and "Compare all plans". The Save button is skipped while the "Skip attribute values that match" option is checked.</p>
+
+<h2>aria-labelledby</h2>
+<p>aria-labelledby names an element using the text of one or more other elements, identified by id. The extension shows that text instead of the ids.</p>
+<div class="example">
+  <p><span id="search-label">Search the help center</span></p>
+  <p><input type="search" aria-labelledby="search-label search-hint"> <span id="search-hint">(press Enter)</span></p>
+  <p><button type="button" aria-labelledby="missing-id">Go</button> A button that points to an id that doesn't exist.</p>
+</div>
+<p class="expect">Expected: a marker reading "Search the help center (press Enter)", and one for the Go button saying the id it points to has no text.</p>
+
+<h2>aria-describedby</h2>
+<p>aria-describedby adds a description, usually read after the name and role, using the text of other elements.</p>
+<div class="example">
+  <p><label>Password <input type="password" aria-describedby="pw-hint"></label></p>
+  <p id="pw-hint">At least 12 characters, including a number.</p>
+</div>
+<p class="expect">Expected: a marker on the password field with the hint text.</p>
+
+<h2>aria-description</h2>
+<p>aria-description gives the description directly as text, with no visible equivalent on the page.</p>
+<div class="example">
+  <p><button type="button" aria-description="Deletes all items in your cart">Clear cart</button></p>
+</div>
+<p class="expect">Expected: a marker reading "Deletes all items in your cart".</p>
+
+<h2>alt</h2>
+<p>alt is the text alternative for an image. An empty alt marks the image as decorative, so it's skipped.</p>
+<div class="example">
+  <p><img width="60" height="40" alt="Bar chart showing sales up 20 percent" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='40'%3E%3Crect x='5' y='20' width='12' height='20' fill='%23336'/%3E%3Crect x='24' y='12' width='12' height='28' fill='%23336'/%3E%3Crect x='43' y='4' width='12' height='36' fill='%23336'/%3E%3C/svg%3E"> A chart image.</p>
+  <p><img width="60" height="10" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='10'%3E%3Crect width='60' height='3' y='4' fill='%23999'/%3E%3C/svg%3E"> A decorative divider with empty alt.</p>
+</div>
+<p class="expect">Expected: one marker with the chart's alt text, and none for the divider.</p>
+
+<h2>title</h2>
+<p>title shows as a tooltip on mouse hover. Screen readers may or may not read it, depending on the element and settings, and keyboard and touch users can't open the tooltip.</p>
+<div class="example">
+  <p><a href="#terms" title="Opens in a new window">Terms of service</a></p>
+  <p><a href="#home" title="Home">Home</a></p>
+</div>
+<p class="expect">Expected: a marker reading "Opens in a new window". The Home link is skipped because its title matches its text.</p>
+
+<h2>Other attributes</h2>
+<p>Check Other attributes and type names in the edit field, separated by commas. Try these: data-tooltip, aria-roledescription, aria-placeholder.</p>
+<div class="example">
+  <p><span data-tooltip="Includes tax and shipping">Total: $24.99</span></p>
+  <div role="group" aria-roledescription="slide" aria-label="1 of 3">Spring sale, slide content.</div>
+  <div role="textbox" contenteditable="true" aria-placeholder="Type a message" aria-label="Message" style="border:1px solid #666;padding:.25em;min-height:1.5em"></div>
+</div>
+<p class="expect">Expected with data-tooltip, aria-roledescription and aria-placeholder entered: markers reading "Includes tax and shipping", "slide" and "Type a message". If aria-label is also checked, the slide and message box markers include their aria-label too.</p>
+</main>
+<script src="reveal.js"></script>
+<script src="sample.js"></script>
+</body>
+</html>
