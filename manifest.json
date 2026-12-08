@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "RevealHidden",
+  "name": "HiddenReveal",
   "version": "1.3.0",
   "description": "Shows text hidden from screen readers, screen reader only text, and accessibility attributes such as aria-label and alt, inline on the page.",
   "permissions": ["activeTab", "scripting", "storage"],
@@ -8,7 +8,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "RevealHidden settings (Alt+Shift+S)"
+    "default_title": "HiddenReveal settings (Alt+Shift+S)"
   },
   "commands": {
     "toggle-markers": {
