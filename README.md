@@ -1,6 +1,6 @@
 # HiddenReveal
 
-A Chrome and Edge extension that shows, inline on the page, text that screen reader users and sighted users experience differently. Each finding is inserted as a marker next to its element, for example "[hidden] $19.99 [/hidden]" or "[aria-label] Close dialog [/aria-label]". Your screen reader reads it in its place on the page. Markers for content that is visible on screen are highlighted in yellow, and markers for content that isn't are highlighted in light blue.
+A Chrome and Edge extension that shows, inline on the page, text that screen reader users and sighted users experience differently. Each finding is inserted as a marker next to its element, for example "[hidden] $19.99 [/hidden]" or "[aria-label] Close dialog [/aria-label]". Your screen reader reads it in its place on the page. Each marker says in words whether its content is on screen: a marker for content that isn't on screen has "not displayed" or "screen reader only" in its label, for example "[aria-label, not displayed] Main menu [/aria-label]". Markers are also highlighted, as a visual extra: yellow when everything in the marker is on screen, and light blue when something isn't. Both are black text on a light background, well above the WCAG AA contrast ratio.
 
 ## Keyboard shortcuts
 
