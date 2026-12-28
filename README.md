@@ -44,6 +44,10 @@ The Open sample page button in the settings pane opens a page in a new tab with 
 
 If you installed an earlier version, choose Remove on it first and then load this one, so the new keyboard shortcuts are assigned.
 
+## Privacy
+
+HiddenReveal runs only on the tab you use it on, and only when you press its shortcut or toolbar button. It collects nothing and sends nothing anywhere. Your settings are saved by the browser, with the extension's storage permission.
+
 ## Limitations
 
 - Works on the main page only, not inside iframes or shadow DOM components.
@@ -51,3 +55,7 @@ If you installed an earlier version, choose Remove on it first and then load thi
 - Browsers don't allow extensions on their own pages, such as edge:// pages, or in the extension stores.
 - Attributes on elements inside aria-hidden or inert content are skipped, since that content isn't exposed anyway. Turn on the aria-hidden or inert options to see it.
 - Hidden elements with no text, such as most decorative icons, are skipped.
+
+## Building
+
+`python store/build_zip.py` makes `dist/HiddenReveal-<version>.zip`, the package for the Chrome Web Store and GitHub releases. `store/make_images.py` makes the icons and promo tile, and `store/make_screenshots.py` the store screenshots. `store/LISTING.md` has everything the store's dashboard asks for.
