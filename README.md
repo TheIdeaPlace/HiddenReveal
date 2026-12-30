@@ -38,11 +38,21 @@ The Open sample page button in the settings pane opens a page in a new tab with 
 
 ## Install
 
-1. Extract the zip into a folder you'll keep.
-2. Go to chrome://extensions or edge://extensions and turn on Developer mode.
+### From the Chrome Web Store
+
+Open [HiddenReveal in the Chrome Web Store](https://chromewebstore.google.com/detail/hiddenreveal/kkgdcgfkjlcbpjgkfpnaboindipeaigf) and choose Add to Chrome. It updates itself.
+
+It works in Microsoft Edge too: on that page, Edge offers to allow extensions from other stores. Choose that, then the store's add button. The listing is unlisted for now, so it doesn't come up in the store's search; use the link.
+
+### From the zip
+
+To run a copy you've downloaded or built yourself instead:
+
+1. Download the zip from the [latest release](https://github.com/TheIdeaPlace/HiddenReveal/releases/latest) and extract it into a folder you'll keep.
+2. Go to chrome://extensions or edge://extensions and turn on Developer mode. That switch lets the browser load an extension from a folder instead of the store. Leave it on: Chrome turns off extensions loaded this way while it's off.
 3. Choose "Load unpacked" and select the folder that contains manifest.json.
 
-If you installed an earlier version, choose Remove on it first and then load this one, so the new keyboard shortcuts are assigned.
+A copy installed this way doesn't update itself. Remove it before installing from the store, or before loading a newer zip, so the keyboard shortcuts are assigned again.
 
 ## Privacy
 
