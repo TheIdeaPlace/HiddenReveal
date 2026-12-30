@@ -53,7 +53,7 @@ Source code and issues: https://github.com/TheIdeaPlace/HiddenReveal
 - Small promo tile: `store/promo-small-440x280.png`
 - Marquee promo tile: none.
 
-**Additional fields:**
+**Additional fields:** (leave Official URL empty: it only takes sites verified in Google Search Console, and theideaplace.net isn't)
 - Homepage URL: https://github.com/TheIdeaPlace/HiddenReveal
 - Support URL: https://github.com/TheIdeaPlace/HiddenReveal/issues
 
@@ -87,9 +87,8 @@ package.
 Then check all three certifications: no selling or transferring data to third parties, no
 use unrelated to the single purpose, and no use for creditworthiness or lending.
 
-**Privacy policy URL:** leave it empty. The store asks for one only when an extension handles user
-data, and HiddenReveal doesn't. If the store insists, point it at the Privacy section of the
-README.
+**Privacy policy URL:** https://github.com/TheIdeaPlace/HiddenReveal#privacy. The store asked
+for one even though HiddenReveal handles no user data, so it points at the README's Privacy section.
 
 ## Distribution tab
 
